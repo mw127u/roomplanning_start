@@ -7,7 +7,9 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - uses: actions/checkout@v7
-        - run: echo "A"
+        - name: Validate HTML with W3C validator
+        - run:
+            curl -H "Content-Type: text/html; charset=utf-8" --data-binary @room_planning.html "https://validator.w3.org/nu/?out=json"
 
     test_js:
       runs-on: ubuntu-latest
