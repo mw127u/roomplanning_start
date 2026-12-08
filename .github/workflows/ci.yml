@@ -18,7 +18,11 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - uses: actions/checkout@v7
-        - run: echo "A"
+        - name: Check JavaScript syntax with minifier
+          run: |
+            curl -s -X POST --data-urlencode 'input@script.js' \
+            https://www.toptal.com/developers/javascript-minifier/api/raw \
+            | (! grep -q '"errors"')
 
     build:
       needs: [test_html, test_js]
